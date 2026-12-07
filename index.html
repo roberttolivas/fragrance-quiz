@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Fragrance</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <main class="container">
+
+     <!-- Screen 1: Welcome Screen -->
+    <section id="welcome-screen">
+        <h1>Find Your Fragrance</h1>
+        <p>Answer a few quick questions to find a scent that actually matches your vibe.</p>
+        <button id="start-quiz-btn">Start Quiz</button>
+    </section>
+
+    <!-- Screen 2: The Adaptive Quiz (HIDDEN) -->
+    <section id="quiz-screen" hidden>
+        <p id="progress-text">Question 1 of 6</p>
+        <h2 id="question-text">Question goes here...</h2>
+        <div id="answer-buttons" class="btn-grid"></div>
+    </section>
+
+    <!-- Screen 3: Final Recommendation (HIDDEN)-->
+     <section id="result-screen" hidden>
+        <h2> Your Perfect Fragrance</h2>
+        <h3 id="result-name">Fragrance Name</h3>
+        <p id="result-description">Plain-English scent description goes here...</p>
+
+        <div class="notes-box">
+            <p><strong>Top Notes:</strong> <span id="result-top"></span></p>
+            <p><strong>Middle Notes:</strong> <span id="result-middle"></span></p>
+            <p><strong>Base Notes:</strong> <span id="result-base"></span></p>
+        </div>
+
+        <p><strong>Sizes & Pricing:</strong> <span id="result-pricing"></span></p>
+        <a id="result-link" href="#" target="_blank" rel="noopener noreferrer">View Retailer</a>
+        <button id="restart-btn">Retake Quiz</button>
+     </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
