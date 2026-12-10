@@ -355,7 +355,7 @@ const fragrances = [
 ];
 
 function renderQuestion(stepNumber, promptText, options, onSelect) {
-    progressText.textContent = 'Questions ${stepNumber} of 6';
+    progressText.textContent = `Question ${stepNumber} of 6`;
     questionText.textContent = promptText;
     answerButtons.innerHTML = "";
 
@@ -419,7 +419,7 @@ function showQuestion3(season) {
             { text: "Soft, romantic flower petals with a touch of creamy sweetness.", tag: "floral" },
             { text: "Clean, freshly cut herbs and crisp, white laundry.", tag: "clean" }
         ];
-    } else if (season == "fall") {
+    } else if (season === "fall") {
         prompt = "Which cozy, autumn scent makes you feel the most confident?";
         options = [
             { text: "Rich espresso and warm vanilla, with a hint of sweet bakery spices.", tag: "gourmand" },
@@ -482,7 +482,7 @@ function showQuestion6() {
         { text: "Smoky, coffee, or heavy spices: Dark roasted espresso, pipe tobacco, or intense cinnamon and pepper.", tag: "avoid-dark" },
         { text: "Citrusy or zesty mint: Super-tart lemons, sour green apple, or icy, refreshing mint.", tag: "avoid-sharp" },
         { text: "Powdery or heavy florals: Strong perfume combinations of rose, peony, or white flowers.", tag: "avoid-floral" },
-        { text: "I'm open to anything!", tag: none}
+        { text: "I'm open to anything!", tag: "none"}
     ],
     (chosenAvoid) => {
         userAnswers.avoid = chosenAvoid
@@ -498,10 +498,43 @@ function calculateAndShowResult() {
     let highestScore = -999;
 
     fragrances.forEach((item) => {
-        let score = 0
+        let score = 0;
 
         // Match points
         if (item.type === userAnswers.type) score += 10;
-        if (i)
-    })
+        if (item.season === userAnswers.season) score += 5;
+        if (item.vibe === userAnswers.vibe) score += 5;
+        if (item.occasion === userAnswers.occasion) score += 2;
+        if (item.startingPrice <= userAnswers.maxPrice) score += 3;
+        if (userAnswers.avoid !== "none" && item.avoidTag === userAnswers.avoid) {
+            score -= 8;
+        }
+        if (score > highestScore) {
+            highestScore = score;
+            bestMatch = item;
+        }
+    });
+
+    // Result Screen
+
+    document.getElementById("result-name").textContent = bestMatch.name;
+    document.getElementById("result-description").textContent = bestMatch.description;
+    document.getElementById("result-top").textContent = bestMatch.top;
+    document.getElementById("result-middle").textContent = bestMatch.middle;
+    document.getElementById("result-base").textContent = bestMatch.base;
+    document.getElementById("result-pricing").textContent = `${bestMatch.sizes} - ${bestMatch.pricing}`;
+
+    const resultLink = document.getElementById("result-link");
+    resultLink.href = bestMatch.link;
+    
+    quizScreen.hidden = true;
+    resultScreen.hidden = false;
 }
+
+// Restart Quiz and Return to Welcome Screen    
+
+document.getElementById("restart-btn").addEventListener("click", () => {
+    userAnswers = {};
+    resultScreen.hidden = true;
+    welcomeScreen.hidden = false;
+});
